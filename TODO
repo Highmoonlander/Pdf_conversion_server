@@ -1,0 +1,5 @@
+Todo:
+    Replace redis url and connections
+    Write function for pdf conversion
+    Add to s3 bucket
+    Get s3 link of pdf
