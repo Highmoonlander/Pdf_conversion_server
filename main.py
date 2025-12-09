@@ -1,19 +1,20 @@
 import uvicorn
 import redis
 import multiprocessing
-from rq import Queue, Worker, Connection
+from rq import Queue, Worker
 from routes import app
 import threading
 
 def start_worker():
     redis_conn = redis.Redis(host="localhost", port=6379, db=0)
-    listen_queues = ["default"]
+    # listen_queues = ["default"]
 
     def worker_thread():
-        with Connection(redis_conn):
-            worker = Worker(list(map(Queue, listen_queues)))
-            print("[Worker] Started worker loop")
-            worker.work(with_scheduler=False)
+        # with Connection(redis_conn):\
+        queue = Queue("default", connection=redis_conn)
+        worker = Worker([queue], connection=redis_conn)
+        print("[Worker] Started worker loop")
+        worker.work(with_scheduler=False)
 
     t = threading.Thread(target=worker_thread, daemon=True)
     t.start()
