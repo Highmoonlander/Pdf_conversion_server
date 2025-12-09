@@ -1,7 +1,9 @@
 Todo:
     ✔ Replace redis url and connections @done(25-12-09 16:28)
     ✔ Write function for pdf conversion @done(25-12-09 16:28)
-    Add to s3 bucket
-    Get s3 link of pdf
-    Upload large files: Arya
-    redis queue shift to celery: Varsha
+    ☐ Add to s3 bucket: Varsha
+    ☐ Get s3 link of pdf: Varsha
+    ☐ download location from client: Varsha
+    ☐ Upload large files: Arya
+    ☐ redis deployement: Arya
+    ✘ redis queue shift to celery: Varsha @cancelled(25-12-09 17:06)
