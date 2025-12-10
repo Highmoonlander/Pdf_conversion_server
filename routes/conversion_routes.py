@@ -1,11 +1,13 @@
 
 import os
+import tempfile
 import fastapi
 from rq import Queue
 from services.pdf_conversion import convert_to_pdf
 from redis import Redis
-from dependencies.utilities import LOGGER
+from dependencies.utilities import LOGGER, validate_input_file
 from fastapi import UploadFile, File
+from dependencies.utilities import get_file_extension
 
 redis_conn = Redis(host="localhost", port=6379, db=0)
 queue = Queue(connection=redis_conn)
@@ -20,15 +22,20 @@ def ping():
 async def convert(file: UploadFile = File(...)):
     if not file.filename:
         return {"message": "no file provided", "job_id": None}
-    try:
-        uploads_dir = os.path.join(os.getcwd(), "uploads")
-        os.makedirs(uploads_dir, exist_ok=True)
+    
+    ext = get_file_extension(file.filename)
+    prefix = file.filename.rsplit(".", 1)[0]
 
-        file_path = os.path.join(uploads_dir, file.filename)
-        with open(file_path, "wb") as buffer:
+    if not validate_input_file(ext):
+        return {"message": "invalid file type", "job_id": None}
+
+    try:
+        
+        with tempfile.NamedTemporaryFile(mode="w+b", delete=False, suffix=f".{ext}", prefix=prefix) as buffer:
             while chunk := await file.read(1024 * 1024):  # Read file in chunks
                 buffer.write(chunk)
-
+            file_path = buffer.name
+            
         LOGGER.info(f"File saved at: {file_path}")
         job = queue.enqueue(convert_to_pdf, file_path)
         LOGGER.info("Job enqueued successfully: %s", job.id)
@@ -37,6 +44,7 @@ async def convert(file: UploadFile = File(...)):
     except Exception as e:
         LOGGER.error("Failed to enqueue job: %s", str(e))
         return {"message": "error", "job_id": None}
+
 
 @app.get("/job/{job_id}")
 def get_job(job_id: str):

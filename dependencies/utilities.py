@@ -3,6 +3,28 @@ import os
 from typing import Optional
 from pathlib import Path
 
+def validate_input_file(extension: Optional[str]) -> bool:
+    """
+    Validates if the input file exists and has an allowed extension.
+
+    Parameters:
+        file_path (str): The path to the input file.
+        allowed_extensions (list, optional): List of allowed file extensions (without dot).
+                                             If None, all extensions are allowed.
+
+    Returns:
+        bool: True if the file is valid, False otherwise.
+    """
+    if extension is None:
+        return False
+    allowed_extensions = ("doc", "docx", "docm", "ppt", "pptx")
+    # extension = get_file_extension(file_name)
+    if extension not in allowed_extensions:
+        return False
+
+    return True
+
+
 # Generic Utilities
 def setup_logger(logs_path: str, log_filename: str = "runtime.log") -> logging.Logger:
     """

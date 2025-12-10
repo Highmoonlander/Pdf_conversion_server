@@ -4,7 +4,7 @@ Todo:
     ☐ Add to s3 bucket: Varsha
     ☐ Get s3 link of pdf: Varsha
     ☐ download location from client: Varsha
-    ☐ Upload large files: Arya
+    ✔ Upload large files: Arya @done(25-12-10 14:26)
     ☐ redis deployement: Arya
     ☐ when task is thrown from rq TOGGLE BASED delete it from S3 bucket: Arya
     ✘ redis queue shift to celery: Varsha @cancelled(25-12-09 17:06)

@@ -16,17 +16,20 @@ def convert_to_pdf(file_path: str):
     file_format = get_file_extension(file_path)
     LOGGER.info(f"File extension identified: {file_format}")
 
-    if file_format == "doc":
-        return pdf_converter.convert_doc_to_pdf()
+    if file_format in ("doc", "docm"):
+        pdf_file_path = pdf_converter.convert_doc_to_pdf()
     elif file_format == "docx":
-        return pdf_converter.convert_docx_to_pdf_windows()
+        pdf_file_path = pdf_converter.convert_docx_to_pdf_windows()
     elif file_format == "ppt":
-        return pdf_converter.convert_ppt_to_pdf_windows()
+        pdf_file_path = pdf_converter.convert_ppt_to_pdf_windows()
     elif file_format == "pptx":
-        return pdf_converter.convert_pptx_to_pdf_windows()
+        pdf_file_path = pdf_converter.convert_pptx_to_pdf_windows()
     else:
         LOGGER.error(f"Unsupported file format: {file_format}")
-        return ""  # Empty Path
+       
+        return "Unsupported file format"  # Empty Path
+    os.remove(file_path)
+    return pdf_file_path
 
 class PdfConverter:
     def __init__(self, file_path: str) -> None:

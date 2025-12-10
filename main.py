@@ -25,4 +25,4 @@ if __name__ == "__main__":
     worker_process = multiprocessing.Process(target=start_worker, daemon=True)
     worker_process.start()
     # Start FastAPI server
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="debug")
