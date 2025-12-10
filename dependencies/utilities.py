@@ -2,7 +2,6 @@ import logging
 import os
 from typing import Optional
 from pathlib import Path
-# LOGGER = logging.getLogger(__name__)
 
 # Generic Utilities
 def setup_logger(logs_path: str, log_filename: str = "runtime.log") -> logging.Logger:

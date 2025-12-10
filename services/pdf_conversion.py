@@ -5,12 +5,6 @@ from dependencies.utilities import LOGGER, get_file_extension
 import docx2pdf
 import pptxtopdf
 
-def convert_to_pdf2():
-    import time
-    time.sleep(5)  # Simulate a delay for the conversion process
-    return "comptypes"
-
-
 def convert_to_pdf(file_path: str):
     """    
     Converts a document to PDF format.
@@ -20,7 +14,7 @@ def convert_to_pdf(file_path: str):
     """
     pdf_converter = PdfConverter(file_path)
     file_format = get_file_extension(file_path)
-    LOGGER.debug(f"File extension identified: {file_format}")
+    LOGGER.info(f"File extension identified: {file_format}")
 
     if file_format == "doc":
         return pdf_converter.convert_doc_to_pdf()
@@ -40,7 +34,7 @@ class PdfConverter:
     
     def convert_doc_to_pdf(self) -> str:
         pdf_path = os.path.splitext(self.file_path)[0] + ".pdf"
-        LOGGER.debug(f"Output PDF path set to: {pdf_path}")
+        LOGGER.info(f"Output PDF path set to: {pdf_path}")
         # pdf_path = self.doc_file.stem + ".pdf"
 
         # Initialize Word application
@@ -59,7 +53,7 @@ class PdfConverter:
 
             # Verify if the PDF was created in the specified location
             if os.path.exists(pdf_path):
-                LOGGER.debug(f"Conversion successful! PDF saved at: {pdf_path}")
+                LOGGER.info(f"Conversion successful! PDF saved at: {pdf_path}")
                 return pdf_path
         except comtypes.COMError as com_err:
             LOGGER.error(f"COM error occurred: {com_err}", exc_info=True)
@@ -89,10 +83,10 @@ class PdfConverter:
                 self.file_path, pdf_path
             )  # This will save the PDF in the same directory as the DOCX file
             if os.path.exists(pdf_path):
-                LOGGER.debug(f"Conversion successfull! PDF saved at: {pdf_path}")
+                LOGGER.info(f"Conversion successfull! PDF saved at: {pdf_path}")
                 return pdf_path
         except Exception as e:
-            LOGGER.debug(f"Conversion failed: {e}", exc_info=True)
+            LOGGER.info(f"Conversion failed: {e}", exc_info=True)
 
         return ""  # Empty Path
     
@@ -116,7 +110,7 @@ class PdfConverter:
 
             # Verify if the PDF was created successfully
             if os.path.exists(created_pdf_path):
-                LOGGER.debug(f"Conversion successful! PDF saved at: {created_pdf_path}.")
+                LOGGER.info(f"Conversion successful! PDF saved at: {created_pdf_path}.")
                 return str(created_pdf_path)
         except Exception as e:
             LOGGER.error(f"Conversion failed: {e}", exc_info=True)
@@ -143,7 +137,7 @@ class PdfConverter:
 
             # Verify if the PDF was created in the specified location
             if os.path.exists(created_pdf_path):
-                LOGGER.debug(f"Conversion successful! PDF saved at: {created_pdf_path}")
+                LOGGER.info(f"Conversion successful! PDF saved at: {created_pdf_path}")
                 return created_pdf_path
         except Exception as e:
             LOGGER.error(f"Conversion failed: {e}", exc_info=True)

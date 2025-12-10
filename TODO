@@ -6,4 +6,5 @@ Todo:
     ☐ download location from client: Varsha
     ☐ Upload large files: Arya
     ☐ redis deployement: Arya
+    ☐ when task is thrown from rq TOGGLE BASED delete it from S3 bucket: Arya
     ✘ redis queue shift to celery: Varsha @cancelled(25-12-09 17:06)
